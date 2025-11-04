@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KevBen Estate - Property Research &amp; Skip Tracing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>KevBen Estate</h1>
+                <p class="subtitle">Property Research &amp; Skip Tracing System</p>
+            </div>
+            <button id="themeToggle" class="btn btn--secondary btn--sm" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="workflow">Research Workflow</button>
+            <button class="tab-btn" data-tab="tracking">Lead Tracking</button>
+            <button class="tab-btn" data-tab="resources">Resource Library</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Workflow Tab -->
+            <div id="workflow-tab" class="tab-content active">
+                <!-- Welcome Screen -->
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Welcome to Your Property Research Assistant</h2>
+                            <p class="intro-text">This tool streamlines your property research workflow into 3 simple phases:</p>
+                            
+                            <div class="workflow-phases">
+                                <div class="phase-card" style="background-color: var(--color-bg-1);">
+                                    <div class="phase-number">1</div>
+                                    <h3>County Research</h3>
+                                    <p>Enter property details and access county public records</p>
+                                </div>
+                                <div class="phase-card" style="background-color: var(--color-bg-2);">
+                                    <div class="phase-number">2</div>
+                                    <h3>Skip Tracing</h3>
+                                    <p>Find owner contact information using free tools</p>
+                                </div>
+                                <div class="phase-card" style="background-color: var(--color-bg-3);">
+                                    <div class="phase-number">3</div>
+                                    <h3>Report Generation</h3>
+                                    <p>Create comprehensive investor reports</p>
+                                </div>
+                            </div>
+
+                            <button id="start-research-btn" class="btn btn--primary btn--lg">Start New Property Research</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 1: Property Input & County Research -->
+                <div id="phase1-screen" class="phase-screen" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-step active">
+                            <div class="step-number">1</div>
+                            <span>County Research</span>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-number">2</div>
+                            <span>Skip Tracing</span>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-number">3</div>
+                            <span>Report Generation</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h2>Phase 1: Property &amp; County Research</h2>
+                        </div>
+                        <div class="card__body">
+                            <form id="property-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="property-address">Property Address</label>
+                                    <input type="text" id="property-address" class="form-control" placeholder="123 Main St, Tampa, FL" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="zipcode">Zipcode</label>
+                                    <input type="text" id="zipcode" class="form-control" placeholder="33602" required maxlength="5">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="property-type">Property Type</label>
+                                    <select id="property-type" class="form-control" required>
+                                        <option value="">Select Property Type</option>
+                                        <option value="Single Family">Single Family</option>
+                                        <option value="Multi-Family">Multi-Family</option>
+                                        <option value="Condo">Condo</option>
+                                        <option value="Townhouse">Townhouse</option>
+                                        <option value="Commercial">Commercial</option>
+                                        <option value="Land">Land</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn--primary">Identify County &amp; Access Records</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- County Results -->
+                    <div id="county-results" class="card" style="display: none; margin-top: 20px;">
+                        <div class="card__header">
+                            <h3>County Identified: <span id="county-name" class="highlight"></span></h3>
+                        </div>
+                        <div class="card__body">
+                            <p class="info-text">Access these public records websites to find property ownership information:</p>
+                            
+                            <div id="county-links" class="resource-links"></div>
+
+                            <div class="form-group" style="margin-top: 24px;">
+                                <label class="form-label" for="owner-name">Owner Name (from county records)</label>
+                                <input type="text" id="owner-name" class="form-control" placeholder="Enter owner name found in public records">
+                                <small class="form-hint">Look up the property address in the county appraiser or clerk website above</small>
+                            </div>
+
+                            <button id="proceed-to-skip-trace" class="btn btn--primary">Proceed to Skip Tracing</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2: Skip Tracing -->
+                <div id="phase2-screen" class="phase-screen" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-step completed">
+                            <div class="step-number">✓</div>
+                            <span>County Research</span>
+                        </div>
+                        <div class="progress-step active">
+                            <div class="step-number">2</div>
+                            <span>Skip Tracing</span>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-number">3</div>
+                            <span>Report Generation</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h2>Phase 2: Skip Tracing</h2>
+                            <p>Owner: <strong id="skip-trace-owner"></strong></p>
+                        </div>
+                        <div class="card__body">
+                            <p class="info-text">Use these free tools to find contact information for the property owner:</p>
+                            
+                            <div id="skip-trace-tools" class="tools-grid"></div>
+
+                            <div class="results-section">
+                                <h3>Record Your Findings</h3>
+                                <div class="form-group">
+                                    <label class="form-label" for="owner-phone">Phone Number</label>
+                                    <input type="tel" id="owner-phone" class="form-control" placeholder="(555) 123-4567">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="owner-email">Email Address</label>
+                                    <input type="email" id="owner-email" class="form-control" placeholder="owner@email.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="owner-alt-address">Alternative Address (if found)</label>
+                                    <input type="text" id="owner-alt-address" class="form-control" placeholder="Secondary address">
+                                </div>
+
+                                <button id="proceed-to-report" class="btn btn--primary">Proceed to Report Generation</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3: Report Generation -->
+                <div id="phase3-screen" class="phase-screen" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-step completed">
+                            <div class="step-number">✓</div>
+                            <span>County Research</span>
+                        </div>
+                        <div class="progress-step completed">
+                            <div class="step-number">✓</div>
+                            <span>Skip Tracing</span>
+                        </div>
+                        <div class="progress-step active">
+                            <div class="step-number">3</div>
+                            <span>Report Generation</span>
+                        </div>
+                    </div>
+
+                    <div class="two-column-layout">
+                        <!-- Report Input Form -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h2>Property &amp; Deal Details</h2>
+                            </div>
+                            <div class="card__body">
+                                <form id="report-form">
+                                    <h4>Property Information</h4>
+                                    <div class="form-group">
+                                        <label class="form-label" for="bedrooms">Bedrooms</label>
+                                        <input type="number" id="bedrooms" class="form-control" min="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="bathrooms">Bathrooms</label>
+                                        <input type="number" id="bathrooms" class="form-control" min="0" step="0.5">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="sqft">Square Feet</label>
+                                        <input type="number" id="sqft" class="form-control" min="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="year-built">Year Built</label>
+                                        <input type="number" id="year-built" class="form-control" min="1800" max="2025">
+                                    </div>
+
+                                    <h4 style="margin-top: 24px;">Financial Details</h4>
+                                    <div class="form-group">
+                                        <label class="form-label" for="market-value">Estimated Market Value ($)</label>
+                                        <input type="number" id="market-value" class="form-control" min="0" step="1000">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="arv">After Repair Value - ARV ($)</label>
+                                        <input type="number" id="arv" class="form-control" min="0" step="1000">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="repair-estimate">Estimated Repairs ($)</label>
+                                        <input type="number" id="repair-estimate" class="form-control" min="0" step="500">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="monthly-rent">Monthly Rent Potential ($)</label>
+                                        <input type="number" id="monthly-rent" class="form-control" min="0" step="50">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="offer-price">Your Offer Price ($)</label>
+                                        <input type="number" id="offer-price" class="form-control" min="0" step="1000">
+                                    </div>
+
+                                    <button type="button" id="generate-report-btn" class="btn btn--primary btn--full-width">Generate Report Preview</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Report Preview -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h2>Investor Report Preview</h2>
+                            </div>
+                            <div class="card__body">
+                                <div id="report-preview" class="report-preview">
+                                    <p class="placeholder-text">Fill in the property details and click "Generate Report Preview" to see your investor report.</p>
+                                </div>
+                            </div>
+                            <div class="card__footer" id="report-actions" style="display: none;">
+                                <button id="save-report-btn" class="btn btn--primary">Save to Lead Tracking</button>
+                                <button id="new-property-btn" class="btn btn--secondary">Start New Property</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead Tracking Tab -->
+            <div id="tracking-tab" class="tab-content" style="display: none;">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Lead Tracking Dashboard</h2>
+                        <p>Manage all your researched properties</p>
+                    </div>
+                    <div class="card__body">
+                        <div id="leads-container" class="leads-container">
+                            <p class="placeholder-text">No properties tracked yet. Complete the research workflow to add properties here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Tab -->
+            <div id="resources-tab" class="tab-content" style="display: none;">
+                <div class="card">
+                    <div class="card__header">
+                        <h2>Resource Library</h2>
+                        <p>Free tools for property research and skip tracing</p>
+                    </div>
+                    <div class="card__body">
+                        <div class="resources-section">
+                            <h3>Skip Tracing Tools</h3>
+                            <div id="skip-trace-resources" class="resources-grid"></div>
+                        </div>
+
+                        <div class="resources-section">
+                            <h3>Zipcode &amp; Location Lookup</h3>
+                            <div id="zipcode-resources" class="resources-grid"></div>
+                        </div>
+
+                        <div class="resources-section">
+                            <h3>Florida County Public Records</h3>
+                            <div id="county-resources" class="resources-grid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="app-footer">Created By Karfear Lab</footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
